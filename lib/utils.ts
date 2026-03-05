@@ -91,6 +91,9 @@ export const formatDuration = (seconds: number): string => {
 };
 
 export async function parsePDFFile(file: File) {
+    if (!file) {
+        throw new Error('No file provided for parsing');
+    }
     try {
         const pdfjsLib = await import('pdfjs-dist');
 
