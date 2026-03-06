@@ -47,7 +47,7 @@ const UploadForm = () => {
             if (existsCheck.exists && existsCheck.book) {
                 toast.info('Book already exists');
                 form.reset();
-                router.push(`/book/${existsCheck.book.slug}`);
+                router.push(`/books/${existsCheck.book.slug}`);
                 return;
             }
 
@@ -98,7 +98,8 @@ const UploadForm = () => {
                 fileURL: uploadedPdfBlob.url,
                 fileBlobKey: uploadedPdfBlob.pathname,
                 coverURL: coverUrl,
-                fileSize: pdfFile.size
+                fileSize: pdfFile.size,
+                totalSegments: 0
             });
 
             if (!book.success) throw new Error('Failed to create book');
@@ -106,15 +107,14 @@ const UploadForm = () => {
             if (book.alreadyExists) {
                 toast.info('Book already exists');
                 form.reset();
-                router.push(`/book/${existsCheck.book.slug}`);
+                router.push(`/books/${existsCheck.book.slug}`);
                 return;
             }
 
             const segments = await saveBookSegments(book.data._id, userId, parsedPdf.content);
 
             if(!segments.success){
-                toast.error("Failed to save book segments")
-                throw new Error("Failed to save book segments");
+                toast.error("Failed to save book segments");
             }
 
             form.reset();
